@@ -1,0 +1,15 @@
+Dinh Hung Luu
+=============
+
+Mở Dinh Hung Luu.exe để chạy phần mềm trên Windows.
+Trình dựng dùng máy chủ local tại http://127.0.0.1:8765/.
+Nhập clip, dựng, lưu dự án và xuất video trên máy mà không cần kích hoạt.
+
+Trong Cài đặt, chọn Claude hoặc ChatGPT / Codex. Các dịch vụ này cần
+mạng và thông tin đăng nhập hoặc API key của bạn. Trợ lý AI chạy trên
+máy cần tải mô hình lần đầu nếu máy chưa có.
+
+Dự án và video nhập nằm trong app\du-an và app\media.
+Video xuất mặc định nằm trong app\xuat. Bạn có thể đổi trong Cài đặt.
+
+Cài đặt → Giấy phép bên thứ ba hiển thị giấy phép của các thành phần đi kèm.
