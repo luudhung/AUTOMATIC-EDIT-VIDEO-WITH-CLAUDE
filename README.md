@@ -1,15 +1,17 @@
 # Dinh Hung Luu
 
-Dinh Hung Luu là ứng dụng dựng video chạy trên máy. Bạn có thể nhập clip, dựng trên timeline, lưu dự án và xuất video. Claude và ChatGPT/Codex là hai lựa chọn hỗ trợ viết kịch bản và dựng tự động.
+**English** · [Tiếng Việt](README.vi.md)
 
-![Trang Dự án với nút tạo dự án, các lựa chọn AI và điều hướng công cụ](docs/anh/01-trang-du-an.png)
+Dinh Hung Luu is a local video editor. Import footage, edit it on a timeline, and export video on your computer. Claude and ChatGPT/Codex can help write scripts and automate edits.
 
-## Cài đặt và mở ứng dụng
+![Projects page showing New project, editing tools, and saved projects](docs/anh/01-trang-du-an.png)
 
-Nếu đã có bản Windows với tệp `Dinh Hung Luu.exe`, mở tệp đó trong thư mục ứng dụng. Nếu tải mã nguồn từ GitHub, hãy mở PowerShell tại thư mục bạn muốn lưu dự án rồi làm theo các bước sau.
+## Install and open the editor
 
-1. Cài [Node.js](https://nodejs.org/en/download) và [FFmpeg](https://ffmpeg.org/download.html). Bản đã kiểm tra dùng Node.js 26.14.0 và FFmpeg 9.0.2. Để dùng FFmpeg từ dòng lệnh, chạy `ffmpeg -version` và `ffprobe -version` để kiểm tra hai chương trình đã có trong `PATH`.
-2. Tải mã nguồn và cài các phụ thuộc giao diện, máy chủ và bộ xuất video. HyperFrames dùng trình duyệt Chromium để kết xuất. Có thể dùng bản Chrome hoặc Edge đã cài trên Windows.
+If you have the packaged Windows app, open `Dinh Hung Luu.exe` from its installation folder. To run the GitHub source on Windows, follow the steps below in PowerShell.
+
+1. Install [Node.js](https://nodejs.org/en/download), [FFmpeg](https://ffmpeg.org/download.html), and Chrome or Edge. Use `ffmpeg -version` and `ffprobe -version` to check that both tools are on your `PATH`. The tested versions were Node.js 26.14.0 and FFmpeg 9.0.2.
+2. Clone the repository and install the Node and rendering dependencies.
 
    ```powershell
    git clone https://github.com/luudhung/AUTOMATIC-EDIT-VIDEO-WITH-CLAUDE.git
@@ -18,65 +20,74 @@ Nếu đã có bản Windows với tệp `Dinh Hung Luu.exe`, mở tệp đó tr
    npm.cmd install --prefix .\ma-nguon\tools\node --no-save hyperframes@0.10.11
    ```
 
-3. Khởi động máy chủ local rồi mở [Dinh Hung Luu trên máy này](http://127.0.0.1:8765/). Giữ cửa sổ PowerShell mở trong lúc dựng hoặc xuất video.
+3. Start the editor, then open [Dinh Hung Luu on this computer](http://127.0.0.1:8765/). Keep PowerShell open while editing or exporting.
 
    ```powershell
    node .\ma-nguon\app\server.mjs --port 8765
    ```
 
-Máy chủ lắng nghe trên địa chỉ loopback và lưu tệp trong thư mục ứng dụng. Bạn có thể dựng thủ công mà không cần đăng nhập. Các tính năng giọng đọc, nhận dạng tiếng nói và trợ lý chạy trên máy dùng thêm các bộ máy hoặc mô hình riêng như Piper, Whisper và mô hình AI local.
+The editor opens in English by default. Choose **Tiếng Việt** in the sidebar or under **Settings → Appearance** to switch languages. The editor remembers your choice.
 
-### Font giao diện FZ Poppins
+Manual editing and export run locally. Voice generation, transcription, and local AI editing use additional voice or model packs when enabled.
 
-Nếu có bộ FZ Poppins, chép bốn tệp dưới đây vào `ma-nguon/app/fonts/` rồi tải lại ứng dụng. Giao diện dùng Segoe UI khi thiếu các tệp FZ Poppins.
+### Optional FZ Poppins font
 
-| Tệp gốc | Tên tệp trong ứng dụng |
+Copy your FZ Poppins fonts into `ma-nguon/app/fonts/` using the filenames below. Reload the editor to apply the font. Segoe UI is the fallback.
+
+| Original file | Filename in the app |
 | --- | --- |
 | `FZ Poppins-Regular.ttf` | `fz-poppins-regular.ttf` |
 | `FZ Poppins-Medium.ttf` | `fz-poppins-medium.ttf` |
 | `FZ Poppins-SemiBold.ttf` | `fz-poppins-semibold.ttf` |
 | `FZ Poppins-Bold.ttf` | `fz-poppins-bold.ttf` |
 
-## Dựng video đầu tiên
+## Edit your first video
 
-1. Tại **Trang chủ**, bấm **Tạo dự án mới**. Đặt tên dự án ở thanh trên.
-2. Chọn **Phương tiện**. Bấm vùng nhập hoặc kéo thả video, ảnh hay nhạc vào đó. Bấm vào thẻ clip để đưa clip xuống timeline.
-3. Chọn một clip trên timeline. Chỉnh điểm đầu, điểm cuối, tốc độ và âm lượng ở cột phải. Dời đầu phát đến vị trí cần cắt rồi bấm **Tách**.
-4. Dùng các mục **Âm thanh**, **Văn bản**, **Phụ đề**, **Chuyển cảnh** và **Bộ lọc** ở thanh bên. Nhấn **Space** để xem lại và **Ctrl+Z** để hoàn tác.
-5. Khi thanh trên hiện **Đã lưu**, bạn có thể trở về **Trang chủ** và mở lại video trong **Dự án đã lưu**. Giữ các clip nguồn trong thư viện ứng dụng nếu dự án còn sử dụng chúng.
+1. Select **New project** on the **Projects** page and name the project in the toolbar.
+2. Open **Media**. Click the import area or drag video, images, or audio into it. Select a clip in the media library to add it to the timeline.
+3. Select a timeline clip to adjust its trim points, speed, or volume. Move the playhead to a cut point and select **Split**.
+4. Use the sidebar to add audio, text, captions, transitions, or filters. Press **Space** to preview and **Ctrl+Z** to undo.
+5. When the toolbar shows **Saved**, return to **Home** to find the project under **Saved projects**. Keep its source footage in the media folder so the project can reopen.
 
-![Trình dựng với thư viện clip, khung xem trước, thông số clip và timeline](docs/anh/02-trinh-dung.png)
+![Editor with a sample clip in the media library, preview, clip controls, and timeline](docs/anh/02-trinh-dung.png)
 
-## Dùng Claude hoặc ChatGPT/Codex
+## Connect Claude or ChatGPT/Codex
 
-**Claude qua API:** Mở **Cài đặt**, chọn chế độ API, nhập key từ [Anthropic Console](https://console.anthropic.com/settings/keys) rồi lưu. Đây là cách Anthropic hướng dẫn cho phần tích hợp của ứng dụng bên thứ ba. Bảng đăng nhập Claude Code của bản local mở lệnh `claude auth login` trong Claude Code CLI. Claude Code xử lý đăng nhập bằng tài khoản của người dùng. [Tài liệu xác thực của Anthropic](https://code.claude.com/docs/en/legal-and-compliance)
+Open **Settings → AI connections**. API keys are stored in the local settings file.
 
-**ChatGPT/Codex:** Mở **Cài đặt → Kết nối ChatGPT**. Chọn **Gói ChatGPT** để kết nối bằng Codex CLI được cài và đăng nhập trên máy, hoặc chọn **API key OpenAI** và nhập key của bạn. Chọn **ChatGPT / Codex** ở Trang chủ, chọn clip và nhập yêu cầu dựng. Hai phương thức dùng thông tin đăng nhập và hạn mức của tài khoản tương ứng.
+- **Claude through the API**. Choose **Anthropic API**, paste a key from the [Anthropic Console](https://console.anthropic.com/settings/keys), and select **Save**. Anthropic directs third-party integrations to use the API. [Anthropic authentication guidance](https://code.claude.com/docs/en/legal-and-compliance)
+- **Claude Code CLI**. The local editor can open the installed Claude Code CLI sign-in. Claude Code handles authentication with the account you choose.
+- **ChatGPT/Codex**. Select **Connect ChatGPT** or **Manage connection**. Choose the ChatGPT subscription option to use an installed, signed-in Codex CLI, or choose **OpenAI API key** to use your own key. Use the **ChatGPT / Codex** tile on the Projects page to select clips and request an edit.
 
-Các yêu cầu dùng Claude hoặc ChatGPT cần kết nối mạng. Tệp cài đặt local chứa cấu hình và API key nên nằm ngoài Git.
+Cloud features require an internet connection and use the allowance or billing of the account you connect.
 
-## Viết kịch bản và tạo giọng đọc
+![Settings with separate connections for Claude and ChatGPT/Codex](docs/anh/05-cai-dat.png)
 
-- **Kịch bản AI** mở biểu mẫu nhập sản phẩm hoặc chủ đề. Chọn kiểu video, tông cảm xúc và nhà cung cấp AI rồi bấm **Viết kịch bản**. Kết quả có thể dùng làm lời thoại, tiêu đề và nội dung đăng.
-- **Giọng đọc AI** cho phép dán lời thoại, chọn giọng và bấm **Tạo giọng đọc**. Nghe lại kết quả trước khi lưu tệp hoặc đưa vào video. Nếu ứng dụng báo thiếu giọng, cài bộ giọng tương ứng khi có mạng.
-- Khi dùng AI để dựng video, ghi rõ mục tiêu. Ví dụ, yêu cầu video dọc khoảng 20 giây, giữ phần giải thích chính và thêm phụ đề tiếng Việt. Sau khi dựng, kiểm tra lại các điểm cắt và phụ đề trên timeline.
-n## Xuất và tìm video
+## Write a script and record a voiceover
 
-1. Bấm **Xuất video** ở góc trên của trình dựng.
-2. Đặt tên tệp và chọn thư mục đích. Dùng **MP4 · H.264 · 1080p · 30 fps** cho bản xuất thông thường. Có thể chọn thêm tệp âm thanh, GIF hoặc phụ đề nếu dự án có nội dung tương ứng.
-3. Bấm **Xuất** và chờ kết xuất. Mục **Video đã xuất** sẽ mở thư mục đích. Thư mục mặc định là `ma-nguon/app/xuat/`.
+1. Open **Script editor**. Add a video topic or product, key details, format, tone, and duration. Expand **Advanced options** for more control, then select **Write script**.
+2. Check the draft before recording. Use the dialogue and shot list to plan footage, or pass the dialogue to **Voiceover**.
+3. In **Voiceover**, enter your text, choose a voice, and select **Generate voiceover**. Preview it before saving or adding it to your video. Install the requested voice pack if the app reports that a voice is missing.
 
-![Bảng Xuất video với tùy chọn MP4, H.264, 1080p và 30 fps](docs/anh/03-xuat-video.png)
+![Script editor with a video brief and a separate draft pane](docs/anh/04-kich-ban.png)
 
-## Dữ liệu và xử lý lỗi
+## Export a video
 
-| Trường hợp | Cách xử lý |
+1. Select **Export video** in the toolbar.
+2. Name the file and pick an output folder. **MP4 · H.264 · 1080p · 30 fps** is a useful starting point. You can also export audio, GIFs, or a caption file when the project contains the corresponding content.
+3. Select **Export** and wait for rendering to finish. Use **Exports** on the Projects page to open the output folder.
+
+![Export dialog showing vertical MP4, H.264, 1080p, and 30 fps](docs/anh/03-xuat-video.png)
+
+## Data and troubleshooting
+
+| If you see this | What to check |
 | --- | --- |
-| Trang local chưa mở được | Xem lỗi ở cửa sổ PowerShell. Nếu cổng 8765 đang bận, chạy lại máy chủ với `--port 8766` rồi mở `http://127.0.0.1:8766/`. |
-| Thiếu FFmpeg hoặc xuất báo lỗi trình duyệt | Kiểm tra `ffmpeg` và `ffprobe` từ PowerShell. Chạy lại bước cài HyperFrames và bảo đảm Chrome hoặc Edge có thể chạy. |
-| Claude hoặc Codex yêu cầu đăng nhập | Mở **Cài đặt** và kiểm tra phương thức kết nối đã chọn. API key và gói thuê bao là hai cách kết nối riêng. |
-| Dự án báo thiếu clip | Khôi phục tệp nguồn vào `ma-nguon/app/media/` hoặc thay clip đó trong timeline. |
+| The local page is unavailable | Check PowerShell for startup errors. If port 8765 is busy, start with `--port 8766` and open `http://127.0.0.1:8766/`. |
+| FFmpeg or the rendering browser is unavailable | Check `ffmpeg` and `ffprobe` in PowerShell. Run the HyperFrames install command again and verify that Chrome or Edge can start. |
+| Claude or Codex asks you to sign in | Confirm the selected connection method. Subscription sign-in and API-key authentication are separate options. |
+| A project reports missing footage | Restore the original files to `ma-nguon/app/media/`, or replace the affected clips in the timeline. |
 
-Dự án được lưu trong `ma-nguon/app/du-an/`, tệp nhập trong `ma-nguon/app/media/` và tệp xuất trong `ma-nguon/app/xuat/` theo mặc định. Khi chuyển máy, sao lưu dự án cùng clip nguồn.
+Projects live in `ma-nguon/app/du-an/`, imported footage in `ma-nguon/app/media/`, and exports in `ma-nguon/app/xuat/` by default. Back up both projects and source footage when moving to another computer.
 
-Mã giao diện và máy chủ nằm trong `ma-nguon/app/`. Mã cửa sổ Windows và công cụ hệ thống LDH nằm trong `ma-csharp/`. Kho GitHub chứa mã nguồn và tài nguyên đi kèm. Bộ cài Windows, bộ công cụ đóng gói, mô hình AI tải về, font FZ Poppins và dữ liệu cá nhân được lưu riêng. [Giấy phép các thành phần đi kèm](ma-nguon/app/giay-phep/GIAY-PHEP-BEN-THU-BA.txt)
+The web editor and local server are under `ma-nguon/app/`. The Windows shell and LDH system helper sources are under `ma-csharp/`. The repository ships source and bundled assets. Windows binaries, downloadable models, FZ Poppins files, and personal settings are stored separately. [Third-party licenses](ma-nguon/app/giay-phep/GIAY-PHEP-BEN-THU-BA.txt)

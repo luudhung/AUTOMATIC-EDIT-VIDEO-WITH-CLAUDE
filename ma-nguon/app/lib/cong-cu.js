@@ -116,8 +116,8 @@
 
   function veGd() {
     $('#pgGd').innerHTML = `
-    <div class="mp-dau"><div class="mp-dau-chu"><h2>🎙 Giọng đọc AI</h2>
-      <p class="hint">Biến văn bản thành giọng đọc tự nhiên như người thật: 25 giọng Việt Bắc · Trung · Nam, giọng tiếng Anh và nhiều nước, giả lập chính giọng của bạn. Chạy ngay trên máy: không giới hạn ký tự, không giới hạn số lần.</p></div></div>
+    <div class="mp-dau"><div class="mp-dau-chu"><h2>Giọng đọc</h2>
+      <p class="hint">Tạo lời thoại từ văn bản.</p></div></div>
     <div class="mp-luoi">
       <div class="mp-cot">
         <!-- lời lấy từ Kịch bản AI: nút quay lại to, rõ (chủ shop 20/11: "bên đó nhớ có nút quay lại để chỉnh lại lời thoại cũng như cấu hình") -->
@@ -299,7 +299,7 @@
       <div class="gd-kq-dau"><b>✓ Giọng đọc đã sẵn sàng</b><span class="hint">${esc(m.giong)} · ${dai(m.dur)} · ${wav ? 'WAV' : 'MP3'}${m.nhac ? ' · có nhạc nền' : ''}</span></div>
       <audio controls preload="auto" src="/media/${enc(m.file)}"></audio>
       <div class="gd-kq-nut"><button type="button" class="mp-btn mp-btn-chinh" data-a="luu">💾 Lưu ${wav ? 'WAV' : 'MP3'} về máy</button><button type="button" class="mp-btn" data-a="srt"${m.srt ? '' : ' disabled'}>📝 Lưu kèm phụ đề .srt</button>
-        <button type="button" class="mp-btn" data-a="chep"${m.srt ? '' : ' disabled'}>📋 Chép phụ đề</button><button type="button" class="mp-btn" data-a="video">🎬 Dùng trong video${daKhoa() ? ' <i class="mp-khoa">🔒 Bản quyền</i>' : ''}</button></div>
+        <button type="button" class="mp-btn" data-a="chep"${m.srt ? '' : ' disabled'}>📋 Chép phụ đề</button><button type="button" class="mp-btn" data-a="video">🎬 Dùng trong video</button></div>
       ${m.nhac && m.nhac.ghi_cong ? `<p class="hint">🎵 Khi đăng video nhớ ghi: ${esc(m.nhac.ghi_cong)}</p>` : ''}${m.gp ? `<p class="hint">${esc(m.gp)}</p>` : ''}
       <p class="hint">🏷 Giọng đọc AI: đăng lên mạng mà người nghe dễ tưởng là người thật nói thì ghi rõ "Có sử dụng giọng đọc AI" (Luật Trí tuệ nhân tạo).</p></div>`;   // 2.3.143: file mới tạo có dấu AI trong metadata (giong-doc.mjs)
     ra.querySelector('[data-a="luu"]').onclick = () => luuGd(m, false);
@@ -428,7 +428,7 @@
     luuK();
   }
   let KQ = null;
-  const TL = [['0', '⚡ Tự động'], ['15', '15 giây'], ['30', '30 giây'], ['60', '60 giây'], ['tuy', '⏱ Tùy chọn 1–10 phút']];
+  const TL = [['0', '⚡ Tự động'], ['15', '15 giây'], ['30', '30 giây'], ['60', '60 giây'], ['tuy', 'Tùy chọn 1–10 phút']];
   const CACH = [['mat', '🙋 Tự nói trước camera'], ['giong-ai', '🎙 Quay sản phẩm + giọng AI'], ['tay', '✋ Quay tay, không lộ mặt']];
   const MUC = [['ban_hang', '🛒 Bán hàng'], ['viral', '🔥 Viral'], ['thuong_hieu', '⭐ Thương hiệu']];
   const KENH = [['gio-hang', '🛒 Giỏ hàng (TikTok Shop / Shopee)'], ['inbox', '💬 Inbox / nhắn tin'], ['hotline', '📞 Hotline'], ['zalo', '💬 Zalo'], ['website', '🌐 Website'], ['dat-lich', '📅 Đặt lịch / giữ chỗ'], ['follow', '➕ Follow kênh']];
@@ -440,22 +440,23 @@
     if (!STYLE) { pg.innerHTML = '<p class="hint">Đang tải…</p>'; daVe.kb = false; setTimeout(() => { if (!pg.hidden) { daVe.kb = true; veKb(); } }, 500); return; }
     if (!(STYLE.kieu_video || []).some(x => x.id === K.kieu)) K.kieu = (STYLE.kieu_video[1] || STYLE.kieu_video[0] || {}).id;
     pg.innerHTML = `
-    <div class="mp-dau"><div class="mp-dau-chu"><h2>📝 Kịch bản AI</h2>
-      <p class="hint">Chỉ cần gõ sản phẩm: AI tự nhận ngành, tự tìm video viral cùng sản phẩm trên mạng để học theo, rồi viết kịch bản cực cuốn: 3 hook giữ chân, kịch bản từng cảnh (quay gì, nói gì, chữ gì), 2 tiêu đề + mô tả + hashtag bấm là chép.</p></div>
-      <select id="kb-ls" class="kb-ls" title="Mở lại kịch bản đã viết"></select></div>
+    <div class="mp-dau"><div class="mp-dau-chu"><h2>Soạn kịch bản</h2>
+      <p class="hint">Soạn lời thoại và danh sách cảnh quay.</p></div>
+      <select id="kb-ls" class="kb-ls" aria-label="Lịch sử kịch bản" title="Mở lại kịch bản đã viết"></select></div>
     <div class="mp-luoi kb-luoi">
       <div class="mp-cot">
-        <div class="mp-the kb-form">
+        <div class="mp-the kb-form"><h3>Thông tin video</h3>
           <div class="kb-tl" id="kb-tl" hidden></div>
-          <div class="mp-o"><label for="kb-sp">Sản phẩm / dịch vụ <i class="mp-bat">*</i></label><div class="kb-sp-hang"><input type="text" id="kb-sp" data-k="san_pham" maxlength="200" placeholder="VD: Nồi chiên không dầu 6 lít">
+          <div class="mp-o"><label for="kb-sp">Chủ đề hoặc sản phẩm <i class="mp-bat">*</i></label><div class="kb-sp-hang"><input type="text" id="kb-sp" data-k="san_pham" maxlength="200" placeholder="VD: Nồi chiên không dầu 6 lít">
             <select id="kb-sp-da" hidden title="Sản phẩm Trợ lý đã nhớ: chọn là điền lại tên, giá, điểm nổi bật"></select></div>
             <div class="kb-nganh-tu" id="kb-nganh-tu"></div><div class="kb-nganh-o" id="kb-nganh-o" hidden><select id="kb-nganh"><option value="">🤖 Máy tự nhận theo sản phẩm</option></select></div></div>
           <div class="mp-o kb-hai"><div><label for="kb-gia">Giá bán</label><input type="text" id="kb-gia" data-k="gia" maxlength="40" placeholder="VD: 799k"></div>
             <div><label for="kb-gia-goc">Giá gốc <span class="hint">nếu đang giảm</span> <i class="kb-giam" id="kb-giam"></i></label><input type="text" id="kb-gia-goc" data-k="gia_goc" maxlength="40" placeholder="VD: 1.290.000đ"></div></div>
-          <div class="mp-o"><label for="kb-diem">Điểm nổi bật + yêu cầu cho AI <span class="hint">mỗi dòng 1 ý, không bắt buộc</span></label><textarea id="kb-diem" data-k="diem" rows="4" placeholder="Siêu sáng, cảm ứng 3 màu&#10;Tặng kèm ốc vít lắp đặt&#10;Khách hàng: chủ nhà 30-45 tuổi&#10;Yêu cầu: giọng vui, nhấn mạnh bảo hành 2 năm"></textarea></div>
-          <div class="mp-o"><label>Kiểu video</label>${chips('kieu', (STYLE.kieu_video || []).map(x => [x.id, `${x.icon} ${esc(x.ten)}`, `${x.mo_ta || ''} (${x.do_dai || ''})`]))}</div>
-          <div class="mp-o"><label>Tông cảm xúc</label>${chips('tong', (STYLE.tong_cam_xuc || []).map(x => [x.id, `${x.icon} ${esc(x.ten)}`]))}</div>
+          <div class="mp-o"><label for="kb-diem">Ghi chú <span class="hint">Không bắt buộc</span></label><textarea id="kb-diem" data-k="diem" rows="4" placeholder="Đối tượng xem, thông tin cần nhắc và yêu cầu về lời thoại"></textarea></div>
+          <div class="mp-o kb-hai"><div><label for="kb-format">Kiểu video</label><select id="kb-format" data-kb-choice="kieu">${(STYLE.kieu_video || []).map(item => `<option value="${esc(item.id)}">${esc(item.ten)}</option>`).join('')}</select></div>
+            <div><label for="kb-tone">Giọng điệu</label><select id="kb-tone" data-kb-choice="tong">${(STYLE.tong_cam_xuc || []).map(item => `<option value="${esc(item.id)}">${esc(item.ten)}</option>`).join('')}</select></div></div>
           <div class="mp-o"><label>Thời lượng video</label>${chips('tl', TL)}<div class="kb-tuy" id="kb-tuy"><input type="range" id="kb-phut" min="1" max="10" step="0.5"><b id="kb-phut-v"></b></div></div>
+          <details class="kb-advanced"><summary>Tuỳ chọn nâng cao</summary>
           <div class="mp-o"><label>Cách quay</label>${chips('cach', CACH)}</div>
           <div class="mp-o"><label>Mục tiêu</label>${chips('muc', MUC)}</div>
           <div class="mp-o kb-hai"><div><label for="kb-kenh">Chốt đơn bằng</label><select id="kb-kenh">${KENH.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select>
@@ -463,8 +464,8 @@
             <div><label for="kb-xung">Xưng hô</label><select id="kb-xung">${XUNG.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></div></div>
           <div class="mp-o kb-hai"><div><label for="kb-shop">Tên shop / thương hiệu</label><input type="text" id="kb-shop" data-k="shop" maxlength="80" placeholder="Không bắt buộc"></div>
             <div><label for="kb-nn">🌐 Ngôn ngữ kịch bản</label><select id="kb-nn">${Object.entries(NN).map(([k, t]) => `<option value="${k}">${t}</option>`).join('')}</select></div></div>
-          <button type="button" class="mp-tao mp-tao-kb" id="kb-tao">✨ Viết kịch bản</button>
-          <p class="hint" style="margin:8px 0 0">Bạn đang dùng trợ lý AI. Gợi ý của AI có thể chưa chính xác — hãy xem lại trước khi đăng.</p>
+          </details>
+          <button type="button" class="mp-tao mp-tao-kb" id="kb-tao">Viết kịch bản</button>
           <div class="hint" id="kb-msg"></div>
         </div>
       </div>
@@ -472,6 +473,11 @@
         <div class="mp-the kb-kq" id="kb-kq"></div>
         <div class="mp-the mp-nang"></div></div>
     </div>`;
+    pg.querySelectorAll('[data-kb-choice]').forEach(select => {
+      const key = select.dataset.kbChoice;
+      select.value = K[key];
+      select.addEventListener('change', () => { K[key] = select.value; luuK(); });
+    });
     // điền lại lần trước
     document.querySelectorAll('#pgKb [data-k]').forEach(o => { if ('value' in o && o.tagName !== 'DIV') { o.value = K[o.dataset.k] || ''; o.addEventListener('input', () => { K[o.dataset.k] = o.value; luuK(); if (/gia/.test(o.id)) veGiam(); if (o.id === 'kb-sp' || o.id === 'kb-diem') veNganhTu(); }); } });
     $('#kb-nn').value = K.nn; $('#kb-nn').onchange = e => { K.nn = e.target.value; luuK(); };
@@ -505,7 +511,7 @@
     $('#kb-nganh-o').hidden = !K.nganh;
     if (K.nganh) { o.innerHTML = `Ngành bạn chọn · <a href="#" data-nganh="tu">↺ Để máy tự nhận</a>`; return; }
     const id = window.NoiDung && NoiDung.doanNganh ? NoiDung.doanNganh(K.san_pham + ' ' + K.diem) : '';
-    o.innerHTML = !String(K.san_pham || '').trim() ? '🤖 Gõ tên sản phẩm, máy tự nhận ngành hàng.'
+    o.innerHTML = !String(K.san_pham || '').trim() ? ''
       : `🤖 Ngành máy tự nhận: <b>${id ? esc(tenNganhIcon(id)) : 'AI tự nhận khi viết'}</b> · <a href="#" data-nganh="doi">Đổi ngành</a>`;
   }
   /* ✻ / ✦ AI viết: tự dùng AI khách đã kết nối (chủ shop 19/11: "kịch bản phải tự kết nối chatgpt hoặc claude… giống như bên trợ lý AI edit"):
@@ -602,8 +608,8 @@
   function veTrongKb() {
     const el = $('#kb-kq'); if (!el) return;
     el.onclick = null; el.oninput = null;
-    el.innerHTML = `<div class="mp-trong kb-trong"><b>🎬 Kịch bản sẽ hiện ở đây</b>
-      <span>🎣 3 hook giữ chân 3 giây đầu · 🎬 kịch bản quay: quay gì, nói gì, chữ gì · 🏷 tiêu đề + mô tả + hashtag bấm là chép · 🎙 đọc lời thoại bằng Giọng đọc AI</span>
+    el.innerHTML = `<div class="mp-trong kb-trong"><b>Bản thảo</b>
+      <span>Điền thông tin video rồi chọn Viết kịch bản.</span>
       ${KQ ? `<button type="button" class="mp-btn" id="kb-xem-lai">📄 Xem lại kịch bản vừa viết · ${esc(String(KQ._sp || '').slice(0, 40))}</button>` : ''}</div>`;
     const b = $('#kb-xem-lai'); if (b) b.onclick = () => { cheDoKb(true); veKqKb(); };
   }
@@ -783,7 +789,7 @@
       </div>
       ${r._ai ? dongTienGpt(r._ai) : ''}
       <div class="kb-sau"><button type="button" class="mp-tao mp-tao-gd" data-a="doc">🎙 Đọc lời thoại bằng Giọng đọc AI</button>
-        <button type="button" class="mp-btn" data-a="dung">🎬 Quay xong? Để AI dựng video${daKhoa() ? ' <i class="mp-khoa">🔒 Bản quyền</i>' : ''}</button></div>`;
+        <button type="button" class="mp-btn" data-a="dung">🎬 Quay xong? Để AI dựng video</button></div>`;
     // hook chưa dùng: bấm cả ô là dùng (chủ shop 19/11: "nhấp vào bảng là chuyển luôn, không cần bấm chữ dùng"), nên chỉ ô đang dùng mới sửa chữ được
     el.querySelectorAll('[data-sua]').forEach(x => { if (x.closest('.kb-hook:not(.on)')) return; x.contentEditable = 'plaintext-only'; x.spellcheck = false; });
     el.oninput = e => { const s = e.target.closest && e.target.closest('[data-sua]'); if (s) suaKb(r, s.dataset.sua, s.innerText); };

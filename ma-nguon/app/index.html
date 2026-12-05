@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -1070,6 +1070,7 @@ body.dang-phat :is(.tk, .pg-top b, .pg-bar, .pg-bar i, .cl-dn-logo, .cl-tt i),bo
     <path d="M10 9h7c6 0 10 3.5 10 9s-4 9-10 9h-7zm5 4v10h2c3.2 0 5-1.8 5-5s-1.8-5-5-5z" fill="white"/>
   </symbol>
   <symbol id="ui-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="ui-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5v9a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2H12l-2-2H5.5a2 2 0 0 0-2 2Z"/></symbol>
   <symbol id="ui-film" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 4v16m8-16v16M4 9h4m8 0h4M4 15h4m8 0h4"/></symbol>
   <symbol id="ui-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5m0-8h.01"/></symbol>
   <symbol id="ui-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="var(--panel)"/><circle cx="15" cy="12" r="2" fill="var(--panel)"/><circle cx="10" cy="17" r="2" fill="var(--panel)"/></symbol>
@@ -1287,20 +1288,23 @@ body.dang-phat :is(.tk, .pg-top b, .pg-bar, .pg-bar i, .cl-dn-logo, .cl-tt i),bo
   <aside class="hside" aria-label="Điều hướng chính">
     <div class="brand home-brand" aria-label="Dinh Hung Luu"><svg class="brand-glyph" aria-hidden="true"><use href="#ui-brand"/></svg><span>Dinh Hung Luu</span></div>
     <button class="on nav-sang" data-trang="du-an" aria-current="page" title="Trang chủ: dự án đã lưu, AI dựng video"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v10.5a1 1 0 0 0 1 1H10v-5.5h4v5.5h3.5a1 1 0 0 0 1-1V9"/></svg><span class="nav-chu"><b>Trang chủ</b><small>Dự án · AI dựng video</small></span></button>
-    <button id="hOpenOut" class="nav-sang" title="Mở thư mục chứa video đã xuất"><svg class="nav-ic" aria-hidden="true"><use href="#i-thu-muc"/></svg><span class="nav-chu"><b>Video đã xuất</b><small>Mở thư mục video</small></span></button>
+    <button id="hOpenOut" class="nav-sang" title="Mở thư mục chứa video đã xuất"><svg class="nav-ic" aria-hidden="true"><use href="#ui-folder"/></svg><span class="nav-chu"><b>Video đã xuất</b><small>Mở thư mục video</small></span></button>
     <div class="mp-nhom"><span class="mp-nhom-nhan">Công cụ</span>
-      <button type="button" class="mp-nut mp-kb" data-trang="kb"><span class="mp-ic">📝</span><span class="mp-chu"><b>Kịch bản AI</b><small>Hook giữ chân · kịch bản quay · tiêu đề + hashtag · 15 ngôn ngữ</small></span></button>
-      <button type="button" class="mp-nut mp-gd" data-trang="gd"><span class="mp-ic">🎙</span><span class="mp-chu"><b>Giọng đọc AI</b><small>Văn bản thành giọng nói · 25+ giọng Việt, giọng nước ngoài · giả lập giọng</small></span></button>
+      <button type="button" class="mp-nut mp-kb" data-trang="kb"><span class="mp-chu"><b>Kịch bản AI</b><small>Hook giữ chân · kịch bản quay · tiêu đề + hashtag · 15 ngôn ngữ</small></span></button>
+      <button type="button" class="mp-nut mp-gd" data-trang="gd"><span class="mp-chu"><b>Giọng đọc AI</b><small>Văn bản thành giọng nói · 25+ giọng Việt, giọng nước ngoài · giả lập giọng</small></span></button>
     </div>
     <div class="home-utilities">
+      <div class="home-language"><select class="studio-language" data-studio-language aria-label="Language"><option value="en" lang="en">English</option><option value="vi" lang="vi">Tiếng Việt</option></select></div>
       <button id="hCaiDat"><svg aria-hidden="true"><use href="#ui-settings"/></svg>Cài đặt</button>
       <button id="hThongTin"><svg aria-hidden="true"><use href="#ui-info"/></svg>Thông tin</button>
     </div>
   </aside>
   <section class="hmain" id="pgDuAn">
-    <div class="home-heading"><h1>Dự án</h1><span class="home-local"><i></i>Lưu trên máy</span></div>
+    <div class="home-heading">
+      <div><h1>Dự án</h1><span class="home-local"><i></i>Lưu trên máy</span></div>
+      <button type="button" class="btn-auto" id="hNew"><svg aria-hidden="true"><use href="#ui-plus"/></svg>Tạo dự án mới</button>
+    </div>
     <div class="hstart" aria-label="Tạo và dựng video">
-      <button class="htile" id="hNew"><span class="home-tile-icon"><svg aria-hidden="true"><use href="#ui-plus"/></svg></span><b>Tạo dự án mới</b><small>Dựng và chỉnh sửa trên timeline</small><span class="home-tracks" aria-hidden="true"><i></i><i></i><i></i></span></button>
       <!-- thẻ các chế độ edit dựng từ danh sách CHE_DO (chung với nút thanh trên trình dựng) -->
     </div>
     <div class="hhead"><h2>Dự án đã lưu <span id="hcount"></span></h2><button type="button" id="hChon" title="Chọn nhiều dự án để xóa">☑ Chọn</button><input type="text" id="hq" aria-label="Tìm dự án" placeholder="Tìm dự án"></div>
@@ -1572,7 +1576,7 @@ async function moKetNoiGpt(sau, nhanTiep = 'Tiếp tục ✦', tuChay = false) {
 const nutCheDoHtml = (icon, ten, ngan) => `<span class="nb-i">${icon}</span><span class="nb-t">${esc(ten)}</span><span class="nb-n">${esc(ngan)}</span>`;
 (function dungCheDo() {
   document.querySelector('.hstart').insertAdjacentHTML('beforeend', CHE_DO.map(c =>
-    `<button class="${c.the[0]}" id="${c.the[1]}"><span>${c.icon}</span><b>${esc(c.ten)}</b><small>${esc(c.moTa)}</small>${c.nhan || ''}</button>`).join(''));
+    `<button class="${c.the[0]}" id="${c.the[1]}"><b>${esc(c.ten)}</b><small>${esc(c.moTa)}</small></button>`).join(''));
   document.querySelector('.hstart').dataset.so = document.querySelectorAll('.hstart > button').length;   // số ô: CSS chia lưới cho cân
   if (BAT_GPT) setTimeout(() => GPT_API ? ttGpt() : chotGoiGpt(), 0);   // biết cách nối (chữ tiền) · GPT_API tắt: máy còn openai_che_do 'api' / key cũ thì chuyển về gói ngay khi mở app
   // thanh trên trong trình dựng: cùng thứ tự thẻ trang chủ (CHE_DO), 🧠 Trợ Lý AI Edit (nút xanh) đứng đầu (chủ shop 19/11 + 29/11: "ở trong cũng vậy")
@@ -3071,8 +3075,8 @@ function renderPanel() {
     const vm = projMedia().filter(m => m.kind === 'video' || m.kind === 'image'), used = new Set(usedFiles(M));
     const have = new Set(projMedia().map(m => m.name)), lib = MEDIA.filter(m => !have.has(m.name) && !/^giong-/.test(m.name)).length;
     P.innerHTML = `<h3>Phương tiện của dự án</h3>
-      <div class="drop" id="drop">📂 Bấm để chọn video, ảnh, nhạc trong máy<br><small>hoặc kéo thả file vào đây</small></div>
-      ${lib > 0 ? `<button id="libBtn" style="width:100%;margin-bottom:12px">📂 Lấy file đã có trong kho (${lib})</button>` : ''}
+      <div class="drop" id="drop">Bấm để chọn video, ảnh, nhạc trong máy<br><small>hoặc kéo thả file vào đây</small></div>
+      ${lib > 0 ? `<button id="libBtn" style="width:100%;margin-bottom:12px">Lấy file đã có trong kho (${lib})</button>` : ''}
       <div class="mgrid">${vm.map(m => `<div class="mcard" data-add="${esc(m.name)}" title="Bấm để thêm vào video">
         ${m.kind === 'video' ? `<video src="/xem/${enc(m.name)}#t=0.5" muted preload="metadata"></video>` : `<img src="/media/${enc(m.name)}" loading="lazy">`}
         <span class="du">${m.kind === 'video' ? fmt(m.duration) : 'Ảnh'}</span><button class="add">＋</button><button class="phu-add" data-phu="${esc(m.name)}" title="Thêm làm lớp phủ (đè lên video chính) tại đầu phát">⧉</button>
@@ -3615,7 +3619,7 @@ function renderInspector() {
       ${c.type === 'video' ? `<div class="row2 field"><div><label>Cắt đầu (giây)</label><input type="number" step="0.1" data-c="in" value="${c.in}"></div><div><label>Cắt cuối</label><input type="number" step="0.1" data-c="out" value="${c.out}"></div></div>
         <p class="hint">Gốc dài ${fmt(max)}</p>
         <div class="field"><label>Tốc độ</label><div class="agrid">${[0.5, 0.75, 1, 1.25, 1.5, 2].map(v => `<button data-cs="speed" data-v="${v}" class="${(c.speed || 1) === v ? 'on' : ''}">${v}x</button>`).join('')}</div></div>
-        <div class="field"><label>〰 Tốc độ cong <span class="hint">· nhanh chậm theo đường cong như CapCut (máy làm sẵn bản mới, file gốc giữ nguyên)</span></label>
+        <div class="field"><label>〰 Tốc độ cong <span class="hint">· Thay đổi tốc độ theo thời gian</span></label>
           <div class="agrid cong"><button type="button" data-cong="" class="${c.cong ? '' : 'on'}"><span>Không</span></button>${Object.entries(TOC_CONG).map(([k, [ten, d]]) => `<button type="button" data-cong="${k}" class="${c.cong === k ? 'on' : ''}" title="${ten}">${hinhCong(d)}<span>${ten}</span></button>`).join('')}
             <button type="button" id="c-cong-tu" class="${c.cong === 'tu-ve' ? 'on' : ''}" title="Tự vẽ đường cong: kéo điểm lên / xuống cho nhanh / chậm từng đoạn">${c.cong === 'tu-ve' && c.congDiem ? hinhCong(c.congDiem) : '<svg viewBox="0 0 48 18" width="48" height="18"><text x="24" y="14" text-anchor="middle" font-size="14" fill="currentColor">✎</text></svg>'}<span>Tự vẽ</span></button></div></div>
         <div class="row2 field"><label><input type="checkbox" data-c="mute" ${c.mute ? 'checked' : ''} style="width:auto"> Tắt tiếng</label><div><label>Âm lượng</label><input type="range" min="0" max="2" step="0.05" data-c="volume" value="${c.volume ?? 1}"></div></div>
@@ -4055,7 +4059,7 @@ function nutCaiPiper(el) {
 }
 new MutationObserver(ds => { for (const m of ds) for (const n of m.addedNodes) {
   if (n.nodeType === 3 && n.nodeValue.includes(LOI_PIPER)) nutCaiPiper(n.parentElement);
-  else if (n.nodeType === 1 && !n.childElementCount && n.textContent.includes(LOI_PIPER)) nutCaiPiper(n);
+  else if (n.nodeType === 1 && !n.childElementCount && (window.StudioLanguage?.sourceText(n) ?? n.textContent).includes(LOI_PIPER)) nutCaiPiper(n);
 } }).observe(document.body, {childList: true, subtree: true});
 /* 🎤 học giọng có thanh tiến độ (bảng Âm thanh + bảng AI edit): gửi file → tách tiếng → học (bước lâu nhất: máy không báo %,
    thanh chạy theo thời gian ước lượng = lần học trước trên máy này, mặc định 45 giây) → lưu giọng.
@@ -6727,12 +6731,12 @@ async function exportVideo(luon) {
   const giay = Math.round(DungVideo.layout(M).total || 0), mmss = `${p2(Math.floor(giay / 60))}:${p2(giay % 60)}`;
   const opt = (v, ten, tat) => `<option value="${v}"${tat ? ' disabled' : ''}>${ten}</option>`, chua = ' · máy này chưa xuất được';
   $('#mcard').classList.add('xv-bang');
-  $('#mcard').innerHTML = `<div class="xv-dau"><h2>⬇ Xuất video</h2><span class="hint">Khung ${esc(khung)}</span></div>
+  $('#mcard').innerHTML = `<div class="xv-dau"><h2>Xuất video</h2><span class="hint">Khung ${esc(khung)}</span></div>
     ${t.cu ? '<div class="hint xv-cu">⚠ Studio đang chạy bản cũ: đóng hẳn Dinh Hung Luu rồi mở lại thì mới xuất đúng các lựa chọn bên dưới (giờ bấm Xuất sẽ ra MP4 · 1080p · 30 fps).</div>' : ''}
     <div class="xv-dong"><label for="xv-ten">Tên</label><div class="row2 xv-ten"><input type="text" id="xv-ten" maxlength="80" spellcheck="false" placeholder="Để trống: ${esc(tuDat)}"><span class="xv-duoi" id="xv-duoi">.mp4</span></div></div>
-    <div class="xv-dong"><label for="xv-tm">Xuất đến</label><div class="row2"><input type="text" id="xv-tm" readonly value="${esc(t.chon || '')}" placeholder="${esc(t.mac_dinh || 'app\\xuat')} (mặc định)" title="${esc(t.thu_muc || '')}"><button id="xv-tm-chon" class="xv-nut">📁 Chọn…</button><button id="xv-tm-md" class="xv-nut" title="Về thư mục mặc định của Dinh Hung Luu">Mặc định</button></div></div>
+    <div class="xv-dong"><label for="xv-tm">Xuất đến</label><div class="row2"><input type="text" id="xv-tm" readonly value="${esc(t.chon || '')}" placeholder="${esc(t.mac_dinh || 'app\\xuat')} (mặc định)" title="${esc(t.thu_muc || '')}"><button id="xv-tm-chon" class="xv-nut">Chọn…</button><button id="xv-tm-md" class="xv-nut" title="Về thư mục mặc định của Dinh Hung Luu">Mặc định</button></div></div>
     <div class="hint xv-tm-hint" id="xv-tm-hint">${t.quay_ve ? '⚠ Thư mục đã chọn không còn hoặc không ghi được: video đang lưu vào thư mục mặc định. Chọn lại thư mục.' : ''}</div>
-    <div class="xv-nhom" id="xv-n-video"><label class="xv-tich"><input type="checkbox" id="xv-video"> 🎬 Video</label>
+    <div class="xv-nhom" id="xv-n-video"><label class="xv-tich"><input type="checkbox" id="xv-video"> Video</label>
       <div class="xv-luoi">
         <label>Độ phân giải<select id="xv-pg">${PG_XUAT.map(([v, c]) => opt(v, `${TEN_XUAT[v] || v} · ${coXuat(c).join('×')}${v === '1080p' ? ' · đề xuất' : ''}`)).join('')}</select></label>
         <label>Tốc độ bit<select id="xv-bit">${opt('thap', 'Thấp hơn · file nhẹ')}${opt('de_xuat', 'Đề xuất')}${opt('cao', 'Cao hơn · nét nhất')}</select></label>
@@ -6740,12 +6744,12 @@ async function exportVideo(luon) {
         <label>Định dạng<select id="xv-dd">${opt('mp4', 'MP4 · đăng TikTok, Reels, Shorts')}${opt('mov', 'MOV · iPhone, Mac')}${opt('webm', 'WebM · trang web' + (ht.vp9 === false ? chua : ''), ht.vp9 === false)}</select></label>
         <label>Tốc độ khung hình<select id="xv-fps">${[24, 25, 30, 50, 60].map(v => opt(v, v + ' fps' + (v === 30 ? ' · đề xuất' : v === 60 ? ' · mượt nhất' : ''))).join('')}</select></label>
       </div></div>
-    <div class="xv-nhom xv-mot"><label class="xv-tich"><input type="checkbox" id="xv-am"> 🎵 Âm thanh <span class="hint">file tiếng riêng</span></label><select id="xv-am-dd">${['mp3', 'wav', 'aac', 'flac'].map(v => opt(v, (v === 'aac' ? 'AAC (.m4a)' : TEN_XUAT[v]) + (ht[v] === false ? chua : ''), ht[v] === false)).join('')}</select></div>
-    <div class="xv-nhom xv-mot"><label class="xv-tich"><input type="checkbox" id="xv-gif"${ht.gif === false ? ' disabled' : ''}> 🖼 GIF <span class="hint">ảnh động</span></label><select id="xv-gif-co">${['240p', '320p', '480p'].map(v => opt(v, `${v} · ${coXuat(+v.slice(0, -1)).join('×')}`)).join('')}</select></div>
-    <div class="xv-nhom xv-mot"><label class="xv-tich"><input type="checkbox" id="xv-pd"${coPd ? '' : ' disabled'}> 💬 Phụ đề <span class="hint">${coPd ? 'đăng YouTube, Facebook kèm phụ đề' : 'video chưa có phụ đề'}</span></label><select id="xv-pd-dd">${opt('srt', 'SRT')}${opt('txt', 'TXT')}</select></div>
+    <div class="xv-nhom xv-mot"><label class="xv-tich"><input type="checkbox" id="xv-am"> Âm thanh <span class="hint">file tiếng riêng</span></label><select id="xv-am-dd">${['mp3', 'wav', 'aac', 'flac'].map(v => opt(v, (v === 'aac' ? 'AAC (.m4a)' : TEN_XUAT[v]) + (ht[v] === false ? chua : ''), ht[v] === false)).join('')}</select></div>
+    <div class="xv-nhom xv-mot"><label class="xv-tich"><input type="checkbox" id="xv-gif"${ht.gif === false ? ' disabled' : ''}> GIF <span class="hint">ảnh động</span></label><select id="xv-gif-co">${['240p', '320p', '480p'].map(v => opt(v, `${v} · ${coXuat(+v.slice(0, -1)).join('×')}`)).join('')}</select></div>
+    <div class="xv-nhom xv-mot"><label class="xv-tich"><input type="checkbox" id="xv-pd"${coPd ? '' : ' disabled'}> Phụ đề <span class="hint">${coPd ? 'đăng YouTube, Facebook kèm phụ đề' : 'video chưa có phụ đề'}</span></label><select id="xv-pd-dd">${opt('srt', 'SRT')}${opt('txt', 'TXT')}</select></div>
     <div class="hint xv-luu-y" id="xv-luu-y"></div>
     ${(ds => ds.length ? `<div class="hint xv-ai" id="xv-ai">${NhanAI.nhacDang(ds).map(esc).join('<br>')}</div>` : '')(window.NhanAI ? NhanAI.lyDo(M) : [])}
-    <div class="xv-chan"><span class="hint" id="xv-uoc"></span><button id="xv-md" title="Video MP4 · H.264 · 1080p · 30 fps · tốc độ bit đề xuất">↺ Mặc định</button><button onclick="closeModal()">Hủy</button><button class="btn-export" id="xv-go">⬇ Xuất</button></div>`;
+    <div class="xv-chan"><span class="hint" id="xv-uoc"></span><button id="xv-md" title="Video MP4 · H.264 · 1080p · 30 fps · tốc độ bit đề xuất">Mặc định</button><button onclick="closeModal()">Hủy</button><button class="btn-export" id="xv-go">Xuất</button></div>`;
   $('#modal').classList.add('on');
   const lay = () => ({video: $('#xv-video').checked, dinh_dang: $('#xv-dd').value, ma_hoa: $('#xv-mh').value, phan_giai: $('#xv-pg').value, fps: +$('#xv-fps').value, bit: $('#xv-bit').value,
     am_thanh: $('#xv-am').checked, am_dang: $('#xv-am-dd').value, gif: $('#xv-gif').checked, gif_co: $('#xv-gif-co').value, phu_de: $('#xv-pd').checked, phu_de_dang: $('#xv-pd-dd').value});
@@ -6784,7 +6788,7 @@ async function exportVideo(luon) {
   $('#xv-dd').onchange = () => { veMh($('#xv-mh').value); doi(); };
   ['#xv-video', '#xv-pg', '#xv-bit', '#xv-mh', '#xv-fps', '#xv-am', '#xv-am-dd', '#xv-gif', '#xv-gif-co', '#xv-pd', '#xv-pd-dd'].forEach(s => { $(s).onchange = doi; });
   $('#xv-md').onclick = () => dat(XUAT_MD);
-  // 📁 xuất đến: hộp chọn thư mục của máy; bấm ⬇ Xuất mới lưu vào ⚙ Cài đặt (cai-dat.json xuat_thu_muc), Hủy thì giữ như cũ
+  // 📁 xuất đến: hộp chọn thư mục của máy; bấm Xuất mới lưu vào ⚙ Cài đặt (cai-dat.json xuat_thu_muc), Hủy thì giữ như cũ
   const tmCu = t.chon || '';
   $('#xv-tm-chon').onclick = async () => {
     const b = $('#xv-tm-chon'); b.disabled = true; $('#xv-tm-hint').textContent = 'Chọn thư mục trong cửa sổ vừa mở…';
@@ -7618,50 +7622,88 @@ async function thuAm() {
 }
 $('#recBtn').onclick = () => thuAm();
 
+let settingsSection = 'connections';
 async function openSettings() {
   const [s, st] = await Promise.all([api('/api/cai-dat'), api('/api/ket-noi')]);
-  $('#mcard').innerHTML = `<h2>⚙ Cài đặt</h2>
-    <p class="hint">Khóa chỉ lưu trên máy này (app\\cai-dat.json). Mỗi khách dùng tài khoản Claude của chính mình.</p>
-    <h3>🤖 AI viết nội dung (Claude)</h3>
-    <p class="hint"><span class="tk" style="display:inline-block;border-radius:50%"><span class="cl" style="margin:0">✻</span></span> Nút nào có dấu này và sáng theo nhịp tim là nút dùng Claude, tốn token. Các nút khác chạy trên máy, không tốn.</p>
-    <div class="field"><label>Dùng Claude qua</label><select id="s-ai-mode">
-      <option value="thue-bao" ${st.ai.che_do === 'thue-bao' ? 'selected' : ''}>Gói thuê bao Claude Pro/Max của tôi (không tốn thêm tiền)</option>
-      <option value="api" ${st.ai.che_do === 'api' ? 'selected' : ''}>API key (trả theo lượt dùng)</option></select></div>
-    <div id="s-tb" class="field"><div class="row2"><button id="s-cl-login">🔑 Đăng nhập Claude</button><button id="s-cl-check">🔄 Kiểm tra</button></div>
-      <div class="hint" id="s-cl-st">Đang kiểm tra…</div></div>
-    <div id="s-apik" class="field"><label>Anthropic API key (lấy tại console.anthropic.com › API Keys) ${s.anthropic_key ? '<span style="color:#7ee2a8">✓ đã có</span>' : ''}</label><input type="text" id="s-ai" placeholder="${esc(s.anthropic_key || 'sk-ant-...')}"></div>
-    ${BAT_GPT ? `<h3>✦ ChatGPT (OpenAI)</h3>
-    <p class="hint">✦ ChatGPT / Codex nối bằng <b>gói ChatGPT của bạn</b> (Plus, Pro, Business…, tính vào gói tháng)${GPT_API ? ' hoặc <b>API key OpenAI</b> (trả theo lượt dùng)' : ', không trả thêm tiền'}.</p>
-    <div class="field"><div class="row2"><button class="btn-gpt" id="s-gpt">✦ Kết nối ChatGPT</button></div>
-      <div class="hint" id="s-gpt-st">Đang xem…</div></div>` : ''}
-    <h3>🎬 Dựng tự động</h3>
-    <label class="chk"><input type="checkbox" id="s-cat-im" style="width:auto" ${catImDau() ? 'checked' : ''}> ✂ Tự cắt khoảng im lặng đầu clip có người nói (lúc mới bấm quay chưa nói), chừa 0,25 giây</label>
-    <h3>📁 Video xuất ra</h3>
-    <div class="field"><label>Thư mục lưu video xuất ra</label>
-      <div class="row2"><input type="text" id="s-xuat" readonly value="${esc(s.xuat_thu_muc || '')}" placeholder="${esc(s.xuat_mac_dinh || 'app\\xuat')} (mặc định)" title="${esc(s.xuat_thu_muc || s.xuat_mac_dinh || '')}"><button id="s-xuat-chon" style="flex:0 0 auto">📁 Chọn…</button><button id="s-xuat-md" style="flex:0 0 auto" title="Về thư mục mặc định app\\xuat">Mặc định</button></div>
-      <div class="hint" id="s-xuat-hint">${s.xuat_hong ? `⚠ Thư mục "${esc(s.xuat_thu_muc)}" không còn hoặc không ghi được: video đang lưu vào thư mục mặc định. Chọn lại thư mục.` : 'Để trống: lưu vào thư mục mặc định của Dinh Hung Luu.'}</div></div>
-    <h3>⚡ Chạy AI trên máy</h3>
-    <div class="field"><label>Chạy trên</label><select id="s-thiet-bi">
-      <option value="tu_dong" ${s.ai_may_thiet_bi === 'tu_dong' ? 'selected' : ''}>Tự động (card đồ hoạ nếu đủ bộ nhớ, không thì CPU)</option>
-      <option value="gpu" ${s.ai_may_thiet_bi === 'gpu' ? 'selected' : ''}>Card đồ hoạ (GPU)</option>
-      <option value="cpu" ${s.ai_may_thiet_bi === 'cpu' ? 'selected' : ''}>CPU</option></select>
-      <div class="hint" id="s-card">Đang đọc thông tin máy…</div></div>
-    <h3>🎙 Micro / 🔊 Loa</h3>
-    <div class="row2 field"><div><label>Micro đầu vào</label><select id="s-mic"><option value="">Micro mặc định của máy</option></select><span class="mic-muc" title="Nói thử: thanh nhảy là micro đang nghe"><i id="s-mic-muc"></i></span></div>
-      <div><label>Loa đầu ra (khung xem trước)</label><select id="s-loa"><option value="">Loa mặc định của máy</option></select><button id="s-loa-thu" style="margin-top:6px;width:100%">🔊 Nghe thử loa</button></div></div>
-    <div class="hint" id="s-tb-hint"></div>
-    <h3>📜 Giấy phép</h3>
-    <div class="field"><button id="s-giay-phep" style="width:100%">📜 Pháp lý · điều khoản · giấy phép bên thứ ba</button></div>
-    <div class="progress" id="s-msg"></div>
-    <div class="row2" style="margin-top:12px"><button onclick="closeModal()">Đóng</button><button class="btn-auto" id="s-save">💾 Lưu</button></div>`;
+  const card = $('#mcard');
+  card.classList.remove('wide', 'ai4', 'chon2', 'e27', 'gpt', 'xv-bang');
+  const groups = [['connections', 'Kết nối AI'], ['general', 'Giao diện'], ['editing', 'Trình dựng'], ['export', 'Xuất video'], ['audio', 'Âm thanh'], ['licenses', 'Giấy phép']];
+  card.innerHTML = `<div class="settings-sheet">
+    <div class="settings-header"><h2>Cài đặt</h2><button class="settings-close" type="button" onclick="closeModal()" aria-label="Đóng" title="Đóng">×</button></div>
+    <div class="settings-layout">
+      <nav class="settings-nav" aria-label="Danh mục cài đặt">${groups.map(([id, name]) => `<button type="button" data-settings-nav="${id}" aria-controls="s-panel-${id}">${name}</button>`).join('')}</nav>
+      <div class="settings-content">
+        <section id="s-panel-connections" data-settings-panel="connections">
+          <h3>Kết nối AI</h3>
+          <div class="settings-group">
+            <div class="settings-row"><div><h4>Claude</h4><p>Tài khoản và API key của bạn.</p></div>
+              <select id="s-ai-mode" aria-label="Phương thức kết nối Claude">
+                <option value="thue-bao" ${st.ai.che_do === 'thue-bao' ? 'selected' : ''}>Claude Code</option>
+                <option value="api" ${st.ai.che_do === 'api' ? 'selected' : ''}>Anthropic API</option>
+              </select></div>
+            <div id="s-tb" class="settings-row"><div class="settings-status" id="s-cl-st" role="status">Đang kiểm tra…</div>
+              <div class="settings-actions"><button id="s-cl-login">Đăng nhập</button><button id="s-cl-check">Kiểm tra</button></div></div>
+            <div id="s-apik" class="settings-row"><label for="s-ai">Anthropic API key</label><input type="password" autocomplete="off" id="s-ai" placeholder="${esc(s.anthropic_key || 'sk-ant-...')}"></div>
+          </div>
+          ${BAT_GPT ? `<div class="settings-group"><div class="settings-row"><div><h4>ChatGPT / Codex</h4><p id="s-gpt-st" role="status">Đang kiểm tra…</p></div><button id="s-gpt">Kết nối ChatGPT</button></div></div>` : ''}
+          <p class="settings-note">Cấu hình được lưu trên máy này.</p>
+        </section>
+        <section id="s-panel-general" data-settings-panel="general" hidden>
+          <h3>Giao diện</h3><div class="settings-group"><div class="settings-row"><div><h4>Ngôn ngữ</h4><p>Ngôn ngữ hiển thị của ứng dụng.</p></div><select class="studio-language" data-studio-language aria-label="Language"><option value="en" lang="en">English</option><option value="vi" lang="vi">Tiếng Việt</option></select></div></div>
+        </section>
+        <section id="s-panel-editing" data-settings-panel="editing" hidden>
+          <h3>Trình dựng</h3><div class="settings-group">
+            <label class="settings-row" for="s-cat-im"><span><strong>Cắt khoảng lặng đầu clip</strong><small>Giữ lại 0,25 giây trước khi bắt đầu nói.</small></span><input type="checkbox" id="s-cat-im" ${catImDau() ? 'checked' : ''}></label>
+            <div class="settings-row"><div><label for="s-thiet-bi">Xử lý AI trên máy</label><p id="s-card">Đang đọc thông tin máy…</p></div>
+              <select id="s-thiet-bi">
+                <option value="tu_dong" ${!s.ai_may_thiet_bi || s.ai_may_thiet_bi === 'tu_dong' ? 'selected' : ''}>Tự động</option>
+                <option value="gpu" ${s.ai_may_thiet_bi === 'gpu' ? 'selected' : ''}>GPU</option>
+                <option value="cpu" ${s.ai_may_thiet_bi === 'cpu' ? 'selected' : ''}>CPU</option>
+              </select></div></div>
+        </section>
+        <section id="s-panel-export" data-settings-panel="export" hidden>
+          <h3>Xuất video</h3><div class="settings-group"><div class="settings-row settings-stack">
+            <label for="s-xuat">Thư mục xuất</label><div class="settings-actions"><input type="text" id="s-xuat" readonly value="${esc(s.xuat_thu_muc || '')}" placeholder="app/xuat" title="${esc(s.xuat_thu_muc || s.xuat_mac_dinh || '')}"><button id="s-xuat-chon">Chọn…</button><button id="s-xuat-md">Mặc định</button></div>
+            <p id="s-xuat-hint">${s.xuat_hong ? 'Thư mục đã chọn không thể ghi. Đang dùng thư mục mặc định.' : 'Video sẽ được lưu vào thư mục này.'}</p>
+          </div></div>
+        </section>
+        <section id="s-panel-audio" data-settings-panel="audio" hidden>
+          <h3>Âm thanh</h3><div class="settings-group">
+            <div class="settings-row"><div><label for="s-mic">Micro đầu vào</label><span class="mic-muc" aria-label="Mức tín hiệu micro"><i id="s-mic-muc"></i></span></div><select id="s-mic"><option value="">Micro mặc định của máy</option></select></div>
+            <div class="settings-row"><label for="s-loa">Loa đầu ra</label><div class="settings-actions"><select id="s-loa"><option value="">Loa mặc định của máy</option></select><button id="s-loa-thu">Nghe thử</button></div></div>
+          </div><p class="settings-note" id="s-tb-hint" role="status"></p>
+        </section>
+        <section id="s-panel-licenses" data-settings-panel="licenses" hidden>
+          <h3>Giấy phép</h3><div class="settings-group"><div class="settings-row"><label>Thành phần đi kèm</label><button id="s-giay-phep">Xem giấy phép</button></div></div>
+        </section>
+      </div>
+    </div>
+    <div class="settings-footer"><span class="hint" id="s-msg" role="status"></span><button type="button" onclick="closeModal()">Đóng</button><button type="button" class="btn-auto" id="s-save">Lưu</button></div>
+  </div>`;
   $('#modal').classList.add('on');
+  let applyAudioSettings = () => {};
+  const chooseSection = key => {
+    settingsSection = key;
+    card.querySelectorAll('[data-settings-panel]').forEach(node => { node.hidden = node.dataset.settingsPanel !== key; });
+    card.querySelectorAll('[data-settings-nav]').forEach(button => {
+      const selected = button.dataset.settingsNav === key;
+      if (selected) button.setAttribute('aria-current', 'page');
+      else button.removeAttribute('aria-current');
+    });
+    applyAudioSettings();
+  };
+  card.querySelector('.settings-nav').addEventListener('click', event => {
+    const button = event.target.closest('[data-settings-nav]');
+    if (button) chooseSection(button.dataset.settingsNav);
+  });
+  chooseSection(settingsSection);
   $('#s-giay-phep').onclick = () => window.GiayPhep ? GiayPhep.mo(openSettings) : toast('Chưa mở được trang giấy phép: đóng hẳn Dinh Hung Luu rồi mở lại');   // lib/giay-phep.js
   if ($('#s-gpt')) { $('#s-gpt').onclick = () => moKetNoiGpt(openSettings, '← Về Cài đặt');   // bảng Kết nối ChatGPT, xong về lại Cài đặt
   ttGpt().then(tt => { const el = $('#s-gpt-st'); if (!el) return; const cx = tt.codex || {};
     el.textContent = cheGpt(tt, s) === 'goi'
-      ? (!cx.co ? 'Cách nối: gói ChatGPT · máy chưa cài ChatGPT.' : !cx.dang_nhap ? 'Cách nối: gói ChatGPT · đã cài, chưa đăng nhập.' : '✓ Đã nối gói ChatGPT' + (cx.chu ? ' · ' + cx.chu : '') + '.')
-      : s.openai_key ? '✓ Cách nối: API key ' + s.openai_key + (s.openai_model ? ' · mô hình ' + s.openai_model : ' · mô hình mặc định') : 'Cách nối: API key OpenAI · chưa có key.';
-    $('#s-gpt').textContent = gptSan(tt, s) ? '✦ Đổi cách nối / mô hình' : '✦ Kết nối ChatGPT'; }); }
+      ? (!cx.co ? 'Chưa cài Codex CLI.' : !cx.dang_nhap ? 'Chưa đăng nhập Codex.' : 'Đã kết nối qua Codex.')
+      : s.openai_key ? 'Đã cấu hình OpenAI API.' : 'Chưa cấu hình OpenAI API.';
+    $('#s-gpt').textContent = gptSan(tt, s) ? 'Quản lý kết nối' : 'Kết nối ChatGPT'; }); }
   const save = async () => {
     try { localStorage.setItem('atd-cat-im-dau', $('#s-cat-im').checked ? '1' : '0'); } catch {}
     await postJson('/api/cai-dat', {anthropic_key: $('#s-ai').value.trim(), ai_che_do: $('#s-ai-mode').value,   // máy chủ gộp vào cai-dat.json, khóa kênh cũ (nếu có) giữ nguyên
@@ -7690,10 +7732,10 @@ async function openSettings() {
   const batMuc = async () => {
     tatMuc(); const mucEl = $('#s-mic-muc'); if (!mucEl) return;
     let sm; try { sm = await moMicTheo($('#s-mic').value); } catch (e) { $('#s-tb-hint').textContent = loiMic(e); return; }
-    if (!$('#s-mic-muc')) { sm.getTracks().forEach(t => t.stop()); return; }
+    if (!$('#s-mic-muc') || settingsSection !== 'audio' || !$('#modal').classList.contains('on')) { sm.getTracks().forEach(t => t.stop()); return; }
     const dm = doMucAm(sm, p => { mucEl.style.width = Math.round(p * 100) + '%'; });
     dungMuc = () => { dm(); sm.getTracks().forEach(t => t.stop()); };
-    const canh = setInterval(() => { if (!$('#s-mic-muc')) { clearInterval(canh); tatMuc(); } }, 500);   // đóng bảng: tắt micro
+    const canh = setInterval(() => { if (!$('#s-mic-muc') || settingsSection !== 'audio' || !$('#modal').classList.contains('on')) { clearInterval(canh); tatMuc(); } }, 500);   // đóng bảng: tắt micro
   };
   const veTB = async xin => {
     let d; try { d = await dsThietBi(xin); } catch (e) { $('#s-tb-hint').textContent = loiMic(e); return; }
@@ -7705,10 +7747,11 @@ async function openSettings() {
     $('#s-tb-hint').innerHTML = !d.quyen ? '<a href="#" id="s-mic-xin" style="color:var(--accent)">🎙 Cho phép dùng micro</a> để hiện tên micro / loa và thử mức âm.'
       : !d.mic.length ? '⚠ Máy không có micro.' : 'Nói thử: thanh xanh nhảy là micro đang nghe. Loa áp cho tiếng khung xem trước.';
     const xinEl = $('#s-mic-xin'); if (xinEl) xinEl.onclick = e => { e.preventDefault(); veTB(true); };
-    if (d.quyen) batMuc();
+    if (d.quyen && settingsSection === 'audio') batMuc();
   };
   $('#s-mic').onchange = () => batMuc();
   $('#s-loa-thu').onclick = async () => { try { await ngheThuLoa($('#s-loa').value); } catch (e) { $('#s-tb-hint').textContent = '⚠ Chưa phát được ra loa này: ' + e.message; } };
+  applyAudioSettings = () => { if (settingsSection === 'audio') veTB(false); else tatMuc(); };
   veTB(false);
   // 💾 Lưu: lưu xong hiện "✓ Đã lưu" thoáng qua rồi tự đóng bảng (🔑 Đăng nhập cũng lưu nhưng giữ bảng mở để chờ đăng nhập)
   $('#s-save').onclick = async () => {
@@ -8018,5 +8061,7 @@ async function loadMedia() {
 <script src="/lib/cong-cu.js"></script>
 <!-- 📜 Giấy phép bên thứ ba (⚙ Cài đặt): danh sách thành phần + toàn văn giấy phép trong app\giay-phep -->
 <script src="/lib/giay-phep.js"></script>
+<script src="/lib/i18n-en.js"></script>
+<script src="/lib/i18n.js"></script>
 </body>
 </html>

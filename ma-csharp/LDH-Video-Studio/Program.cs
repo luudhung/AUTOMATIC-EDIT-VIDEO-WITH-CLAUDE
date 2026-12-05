@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
@@ -38,6 +38,13 @@ internal static class Program
 	public static readonly Color NHAN = Color.FromArgb(128, 178, 255);
 
 	public static Form CuaSoChinh;
+
+	private static bool giaoDienTiengViet;
+
+	public static string Chu(string english, string vietnamese)
+	{
+		return giaoDienTiengViet ? vietnamese : english;
+	}
 
 	private static readonly PrivateFontCollection Fonts = new PrivateFontCollection();
 
@@ -404,6 +411,19 @@ internal static class Program
 		{
 		}
 		core.AddScriptToExecuteOnDocumentCreatedAsync("addEventListener('keydown',function(e){if(e.key==='F5'&&!e.ctrlKey&&!e.altKey){e.preventDefault();location.reload();}},true);");
+		core.WebMessageReceived += (sender, message) =>
+		{
+			if (!CuaMinh(message.Source)) return;
+			try
+			{
+				string value = message.TryGetWebMessageAsString();
+				if (value == "studio-language:en" || value == "studio-language:vi")
+					giaoDienTiengViet = value.EndsWith(":vi", StringComparison.Ordinal);
+			}
+			catch (ArgumentException)
+			{
+			}
+		};
 		core.ScriptDialogOpening += delegate(object s, CoreWebView2ScriptDialogOpeningEventArgs e)
 		{
 			HopThoaiTrang(chu, e);
@@ -467,19 +487,19 @@ internal static class Program
 				string ketQua;
 				if (e.Kind == CoreWebView2ScriptDialogKind.Alert)
 				{
-					HopThoai.Hien(chu, e.Message, "Đã hiểu", null, nhap: false, null, out ketQua);
+					HopThoai.Hien(chu, e.Message, Chu("OK", "Đã hiểu"), null, nhap: false, null, out ketQua);
 					e.Accept();
 				}
 				else if (e.Kind == CoreWebView2ScriptDialogKind.Confirm)
 				{
-					if (HopThoai.Hien(chu, e.Message, "Đồng ý", "Hủy", nhap: false, null, out ketQua) == DialogResult.OK)
+					if (HopThoai.Hien(chu, e.Message, Chu("OK", "Đồng ý"), Chu("Cancel", "Hủy"), nhap: false, null, out ketQua) == DialogResult.OK)
 					{
 						e.Accept();
 					}
 				}
 				else if (e.Kind == CoreWebView2ScriptDialogKind.Prompt)
 				{
-					if (HopThoai.Hien(chu, e.Message, "Đồng ý", "Hủy", nhap: true, e.DefaultText, out ketQua) == DialogResult.OK)
+					if (HopThoai.Hien(chu, e.Message, Chu("OK", "Đồng ý"), Chu("Cancel", "Hủy"), nhap: true, e.DefaultText, out ketQua) == DialogResult.OK)
 					{
 						e.ResultText = ketQua;
 						e.Accept();

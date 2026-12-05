@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
@@ -106,7 +106,7 @@ internal class CuaSo : Form
 			AutoSize = true,
 			ForeColor = Program.MO,
 			Font = Program.FontGiaoDien(11f),
-			Text = "Đang mở…"
+			Text = Program.Chu("Opening…", "Đang mở…")
 		};
 		if (logo != null)
 		{
@@ -201,8 +201,8 @@ internal class CuaSo : Form
 		}
 		catch (Exception ex)
 		{
-			((Label)man.Tag).Text = "Chưa mở được";
-			HopThoai.Bao(this, "Không mở được Dinh Hung Luu:\r\n" + ex.Message + "\r\n\r\nThử mở lại. Vẫn lỗi thì gửi ảnh màn hình này cho người hỗ trợ.");
+			((Label)man.Tag).Text = Program.Chu("Could not open the editor", "Chưa mở được");
+			HopThoai.Bao(this, Program.Chu("Could not open Dinh Hung Luu:\r\n", "Không mở được Dinh Hung Luu:\r\n") + ex.Message);
 			choDong = true;
 			Close();
 		}
@@ -324,7 +324,7 @@ internal class CuaSo : Form
 					return 0;
 				}
 			});
-			if (viec > 0 && HopThoai.Hien(this, "Studio đang làm " + viec + " việc (xuất video, AI đang edit, nghe lời nói…).\r\nĐóng phần mềm bây giờ sẽ dừng các việc này.", "Vẫn đóng", "Để chạy tiếp", nhap: false, null, out var _) != DialogResult.OK)
+			if (viec > 0 && HopThoai.Hien(this, Program.Chu("Closing the editor will stop " + viec + " active tasks.", "Đóng phần mềm sẽ dừng " + viec + " việc đang chạy."), Program.Chu("Close anyway", "Vẫn đóng"), Program.Chu("Keep open", "Để chạy tiếp"), nhap: false, null, out var _) != DialogResult.OK)
 			{
 				return;
 			}
